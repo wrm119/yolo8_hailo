@@ -1,0 +1,18 @@
+services:
+  hailo-yolov8:
+    build: .
+    container_name: hailo-yolov8-detect
+    restart: unless-stopped
+    network_mode: host
+    devices:
+      - /dev/hailo0:/dev/hailo0
+    volumes:
+      - /usr/lib/python3/dist-packages/hailo_platform:/usr/lib/python3/dist-packages/hailo_platform:ro
+      - /usr/lib/libhailort.so.4.20.0:/usr/lib/libhailort.so.4.20.0:ro
+      - /usr/lib/libhailort.so:/usr/lib/libhailort.so:ro
+      - ./models:/app/models
+      - ./uploads:/app/uploads
+      - ./results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: ["--model_path", "models/yolov8s.hef"]
